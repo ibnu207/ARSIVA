@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARSIVA | Digital Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="logo-mark">
+                <svg viewBox="0 0 64 64">
+                    <path d="M32 5L53 17V43L32 57L11 43V17Z"
+                        fill="none" stroke="#80d8ff" stroke-width="2"/>
+                    <path d="M21 23L32 29L43 23M32 29V43"
+                        fill="none" stroke="#80d8ff" stroke-width="2.5"/>
+                    <circle cx="32" cy="29" r="4" fill="#80d8ff"/>
+                </svg>
+            </div>
+
+            <p class="small-title">DIGITAL ARCHIVE MANAGEMENT</p>
+            <h1>ARSIVA</h1>
+            <p class="muted">Halo , Selamat Datang</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username"
+                    placeholder="Masukkan username" required>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Masukkan password" required>
+
+                <button type="submit" class="primary-btn">
+                    Masuk ke Dashboard →
+                </button>
+            </form>
+
+            <p id="loginError" class="error"></p>
+            <p class="login-footer">Developed by Ibnu</p>
+        </div>
+    </section>
+
+    <!-- LOADING ANIMATION -->
+    <section id="loadingScreen" class="loading-screen hidden">
+        <div class="loader">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="loader-center"></div>
+        </div>
+        <h2>ARSIVA</h2>
+        <p id="loadingText">Preparing your workspace...</p>
+        <div class="loading-bar">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- APLIKASI UTAMA -->
+    <div id="app" class="app hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M32 5L53 17V43L32 57L11 43V17Z"
+                            fill="none" stroke="#80d8ff" stroke-width="2"/>
+                        <path d="M21 23L32 29L43 23M32 29V43"
+                            fill="none" stroke="#80d8ff" stroke-width="2.5"/>
+                        <circle cx="32" cy="29" r="4" fill="#80d8ff"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>ARSIVA</h2>
+                    <span>Digital Archive</span>
+                </div>
+            </div>
+
+            <p class="nav-label">MENU UTAMA</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>◈</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="incoming">
+                <span>↙</span> Surat Masuk
+            </button>
+
+            <button class="nav-item" data-page="outgoing">
+                <span>↗</span> Surat Keluar
+            </button>
+
+            <button class="nav-item" data-page="all">
+                <span>▤</span> Semua Arsip
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">I</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Ibnu</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    ↪ Keluar Aplikasi
+                </button>
+            </div>
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="small-title">MANAGEMENT SYSTEM</p>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="top-right">
+                    <span class="online-dot"></span>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboardPage" class="page">
+                <div class="welcome">
+                    <div>
+                        <p class="small-title">WELCOME BACK, ADMIN</p>
+                        <h1>Selamat Datang di ARSIVA.</h1>
+                        <p>Kelola seluruh arsip surat Anda dalam satu tempat.</p>
+                    </div>
+                    <div class="welcome-decoration">✧</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">↙</div>
+                        <p>Total Surat Masuk</p>
+                        <h2 id="totalIncoming">0</h2>
+                        <small>Dokumen masuk</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">↗</div>
+                        <p>Total Surat Keluar</p>
+                        <h2 id="totalOutgoing">0</h2>
+                        <small>Dokumen keluar</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon cyan">▤</div>
+                        <p>Total Arsip</p>
+                        <h2 id="totalAll">0</h2>
+                        <small>Seluruh dokumen</small>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Arsip Terbaru</h3>
+                        <p>Data surat yang terakhir disimpan.</p>
+                    </div>
+                    <button class="text-btn" data-page="all">
+                        Lihat Semua →
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis</th>
+                                <th>Nomor Surat</th>
+                                <th>Perihal</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- HALAMAN ARSIP -->
+            <section id="archivePage" class="page hidden">
+                <div class="action-header">
+                    <div>
+                        <h3 id="archiveHeading">Data Surat</h3>
+                        <p>Kelola dan simpan dokumen arsip surat.</p>
+                    </div>
+                    <button id="addBtn" class="primary-btn">
+                        + Tambah Surat
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="searchInput"
+                        type="search"
+                        placeholder="Cari nomor surat, perihal, pengirim...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis</th>
+                                <th>Nomor Surat</th>
+                                <th>Perihal</th>
+                                <th>Tanggal</th>
+                                <th>Lampiran</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archiveTable"></tbody>
+                    </table>
+                    <div id="emptyMessage" class="empty-message hidden">
+                        Belum ada arsip surat.
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                ARSIVA © 2026 · Developed by Ibnu
+            </footer>
+        </main>
+    </div>
+
+    <!-- FORM TAMBAH / EDIT SURAT -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <p class="small-title">DOCUMENT MANAGEMENT</p>
+                    <h2 id="modalTitle">Tambah Surat</h2>
+                </div>
+                <button id="closeModal" class="close-btn">×</button>
+            </div>
+
+            <form id="documentForm">
+                <input type="hidden" id="editId">
+
+                <label>Jenis Surat</label>
+                <select id="docType" required>
+                    <option value="Masuk">Surat Masuk</option>
+                    <option value="Keluar">Surat Keluar</option>
+                </select>
+
+                <label>Nomor Surat</label>
+                <input id="docNumber" type="text"
+                    placeholder="Contoh: 001/PMD/XII/2026" required>
+
+                <label>Perihal Surat</label>
+                <input id="docSubject" type="text"
+                    placeholder="Masukkan perihal surat" required>
+
+                <label>Pengirim / Tujuan</label>
+                <input id="docPerson" type="text"
+                    placeholder="Nama instansi atau pihak terkait" required>
+
+                <label>Tanggal Surat</label>
+                <input id="docDate" type="date" required>
+
+                <label>Keterangan</label>
+                <textarea id="docNotes"
+                    placeholder="Tambahkan keterangan surat..."></textarea>
+
+                <label>Unggah Dokumen</label>
+                <input id="docFiles" type="file" multiple>
+                <small class="file-info">
+                    Pilih satu atau beberapa dokumen. Batas sebenarnya
+                    mengikuti kapasitas penyimpanan browser.
+                </small>
+
+                <div id="existingFiles" class="existing-files"></div>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Simpan Arsip Surat
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
